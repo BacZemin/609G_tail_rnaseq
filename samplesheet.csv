@@ -1,0 +1,7 @@
+sample,fastq_1,fastq_2,strandedness
+CH5196,/varidata/research/projects/laird/jaemin.park/HPC/609G_tail_rnaseq/fastq/CH5196_L000_R1_001.fastq.gz,/varidata/research/projects/laird/jaemin.park/HPC/609G_tail_rnaseq/fastq/CH5196_L000_R2_001.fastq.gz,auto
+CH5197,/varidata/research/projects/laird/jaemin.park/HPC/609G_tail_rnaseq/fastq/CH5197_L000_R1_001.fastq.gz,/varidata/research/projects/laird/jaemin.park/HPC/609G_tail_rnaseq/fastq/CH5197_L000_R2_001.fastq.gz,auto
+CH5198,/varidata/research/projects/laird/jaemin.park/HPC/609G_tail_rnaseq/fastq/CH5198_L000_R1_001.fastq.gz,/varidata/research/projects/laird/jaemin.park/HPC/609G_tail_rnaseq/fastq/CH5198_L000_R2_001.fastq.gz,auto
+CH5385,/varidata/research/projects/laird/jaemin.park/HPC/609G_tail_rnaseq/fastq/CH5385_L000_R1_001.fastq.gz,/varidata/research/projects/laird/jaemin.park/HPC/609G_tail_rnaseq/fastq/CH5385_L000_R2_001.fastq.gz,auto
+CH5386,/varidata/research/projects/laird/jaemin.park/HPC/609G_tail_rnaseq/fastq/CH5386_L000_R1_001.fastq.gz,/varidata/research/projects/laird/jaemin.park/HPC/609G_tail_rnaseq/fastq/CH5386_L000_R2_001.fastq.gz,auto
+CH5387,/varidata/research/projects/laird/jaemin.park/HPC/609G_tail_rnaseq/fastq/CH5387_L000_R1_001.fastq.gz,/varidata/research/projects/laird/jaemin.park/HPC/609G_tail_rnaseq/fastq/CH5387_L000_R2_001.fastq.gz,auto

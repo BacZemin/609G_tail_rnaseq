@@ -1,0 +1,135 @@
+---
+title: "mice-tail609G"
+format: html
+editor: visual
+---
+
+### tl;dr 
+
+## Setup
+
+I have to use both 'personal' and the HPC lib path for this.
+
+### cores and library paths
+
+```{r library paths}
+# Define the new library paths
+lib_paths <- c("/varidata/research/projects/laird/jaemin.park/HPC/R_libpath",
+  "/varidata/research/software/BBC/R/hpc4/build-4.4.0/lib64/R/library"
+)
+
+# Set the library paths
+.libPaths(lib_paths)
+.libPaths()
+
+#cleanup
+gc()
+```
+
+```{r setup the directory}
+set.seed(42)
+rm(list = ls()) #clean up code
+wd_path <- "/varidata/research/projects/laird/jaemin.park/HPC/609G_tail_rnaseq/r_scripts"
+knitr::opts_knit$set(root.dir = wd_path)
+getwd()
+```
+
+```{r}
+library(SummarizedExperiment)
+library(dplyr)
+library(stringr)
+library(S4Vectors)
+
+```
+
+```{r}
+se <- readRDS("/varidata/research/projects/laird/jaemin.park/HPC/609G_tail_rnaseq/nf-core_results/salmon/salmon.merged.gene.SummarizedExperiment.rds")
+se
+
+```
+
+### adding in meta
+
+```{r}
+# Create a data frame from the metadata you provided
+meta_df <- data.frame(
+  sample = c("CH5196", "CH5197", "CH5198", "CH5385", "CH5386", "CH5387"),
+  genotype = c("hmz", "het", "wt", "hmz", "het", "wt"),
+  age_in_mo = c(1, 1, 1, 2, 2, 2),
+  tissue = c("tail", "tail", "tail", "tail", "tail", "tail"),
+  sex = c("m", "f", "f", "m", "m", "m"),
+  batch = c("sep2025", "sep2025", "sep2025", "sep2025", "sep2025", "sep2025"),
+  row.names = "sample" # Set the sample column as row names
+)
+
+# Display the metadata frame
+print(meta_df)
+```
+
+```{r}
+# Assuming 'se' is your SummarizedExperiment object
+# Match the row names of your metadata to the column names of 'se'
+ordered_meta_df <- meta_df[colnames(se), ]
+
+# Verify that the order is now correct
+all(rownames(ordered_meta_df) == colnames(se))
+# This should return TRUE
+```
+
+```{r}
+# Add the new columns from your ordered metadata to the colData
+colData(se)$genotype <- ordered_meta_df$genotype
+colData(se)$age_in_mo <- ordered_meta_df$age_in_mo
+colData(se)$tissue <- ordered_meta_df$tissue
+colData(se)$sex <- ordered_meta_df$sex
+colData(se)$batch <- ordered_meta_df$batch
+```
+
+```{r}
+colData(se)
+```
+
+### PCA
+
+
+```{r}
+library(SummarizedExperiment)
+library(ggplot2)
+
+## 0) Make sure colData rownames match columns (prevents dimnames errors)
+if (!identical(colnames(se), rownames(colData(se)))) {
+  rownames(colData(se)) <- colnames(se)
+}
+
+## 1) Get log2(TPM+1)
+mat <- log2(assay(se, "tpm") + 1)
+
+## 2) Keep genes with variance > 0
+sdev0 <- apply(mat, 1, sd)
+mat <- mat[sdev0 > 0, , drop = FALSE]
+
+## 3) PCA on samples
+pca <- prcomp(t(mat), scale. = FALSE)
+imp <- summary(pca)$importance[2, 1:2]  # proportion of variance
+
+## 4) Plot (dark theme)
+df <- data.frame(PC1 = pca$x[,1], PC2 = pca$x[,2], as.data.frame(colData(se)))
+ggplot(df, aes(PC1, PC2, color = genotype, shape = sex)) +
+  geom_point(size = 4, alpha = 0.9) +
+  labs(
+    title = "RNA-seq PCA (TPM)",
+    x = sprintf("PC1 (%.1f%%)", 100 * imp[1]),
+    y = sprintf("PC2 (%.1f%%)", 100 * imp[2])
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    panel.background = element_rect(fill = "black", color = NA),
+    plot.background  = element_rect(fill = "black", color = NA),
+    text             = element_text(color = "white"),
+    axis.text        = element_text(color = "white"),
+    legend.background = element_rect(fill = "black", color = NA),
+    legend.text      = element_text(color = "white"),
+    legend.title     = element_text(color = "white")
+  )
+```
+

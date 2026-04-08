@@ -1,0 +1,29 @@
+# Raw data
+fastq/
+*.fastq.gz
+*.bam
+*.bam.bai
+
+# Large processed data
+data/processed/
+*.rds
+*.RData
+
+# Nextflow
+work/
+.nextflow/
+.nextflow.log*
+nf-core_results/
+tmp.*/
+sorted_index_bam/
+sequencing_library_qc/
+
+# Genome
+*.fa
+*.fa.fai
+*.gtf
+
+# Misc
+*.tmp
+*~
+.DS_Store
